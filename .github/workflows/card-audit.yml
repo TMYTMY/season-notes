@@ -21,3 +21,7 @@ jobs:
         run: python3 tools/card_audit.py --file career.html
       - name: Prove the audit catches each defect
         run: python3 tools/run_fixtures.py
+      - name: Race engine invariants
+        run: python3 tools/race_engine_test.py
+      - name: Seeded playthrough
+        run: python3 tools/play_test.py --door f4 --seed 11
