@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Career Notes — 深夜轉播包裝（Style B）</title>
+<style>
+:root{
+  --bg:#081326;
+  --bg-2:#0d1c38;
+  --panel:rgba(16,34,66,.84);
+  --panel-2:rgba(21,44,84,.80);
+  --line:rgba(175,208,248,.48);
+  --line-2:rgba(175,208,248,.65);
+  --fg:#eff5fc;
+  --fg-muted:#a4bad6;
+  --accent:#3bc9f6;
+  --accent-ink:#04111d;
+  --ok:#86f7ce;
+  --warn:#ffd166;
+  --danger:#ff8075;
+  --live:#ef3340;
+  --bg-glow:rgba(59,201,246,.10);
+  --panel-live:rgba(8,19,38,.90);
+  --panel-ok:rgba(134,247,206,.10);
+  --panel-warn:rgba(255,209,102,.10);
+  --panel-danger:rgba(255,128,117,.10);
+  --hover-bg:rgba(59,201,246,.14);
+  --bar-track:rgba(175,208,248,.22);
+  --font-display:ui-sans-serif,system-ui,-apple-system,"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --font-num:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --radius-card:4px;
+  --radius-btn:3px;
+  --border-w:1px;
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --fs-display:24px;
+  --fs-title:20px;
+  --fs-body:15px;
+  --fs-label:13px;
+  --fs-micro:12px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg)}
+body{
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  line-height:1.5;
+  min-height:100vh;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(110% 60% at 50% 0%,var(--bg-glow) 0%,transparent 65%),
+    linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 55%);
+  -webkit-text-size-adjust:100%;
+}
+
+.en{
+  font-family:var(--font-display);
+  font-stretch:condensed;
+  text-transform:uppercase;
+  letter-spacing:.10em;
+}
+.num{
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
+}
+
+/* 1. Broadcast Scoreboard HUD */
+header.hud{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--panel);
+  backdrop-filter:blur(10px);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.hud-inner{
+  max-width:520px;
+  margin:0 auto;
+  padding:var(--space-1) var(--space-4) var(--space-2);
+}
+.hud-top{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  min-height:44px;
+}
+.hud-back{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  padding:0 var(--space-2);
+  color:var(--fg);
+  text-decoration:none;
+  font-size:var(--fs-label);
+  font-weight:600;
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-btn);
+  background:transparent;
+  white-space:nowrap;
+}
+.hud-back:hover,.hud-back:focus-visible{
+  border-color:var(--accent);
+  background:var(--hover-bg);
+  outline:none;
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-2);
+  font-size:var(--fs-label);
+  font-weight:700;
+  color:var(--fg);
+  white-space:nowrap;
+}
+.brand-bar{
+  width:4px;
+  height:14px;
+  background:var(--accent);
+  display:inline-block;
+  transform:skewX(-16deg);
+}
+.hud-age{
+  margin-left:auto;
+  font-size:var(--fs-label);
+  font-weight:700;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.hud-age .num{font-size:var(--fs-body)}
+
+/* Scoreboard grid: 3x2 cells with hairline dividers, NOT button boxes */
+.scoreboard{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:var(--border-w) solid var(--line);
+  border-bottom:var(--border-w) solid var(--line);
+  background:var(--panel-2);
+  margin-top:var(--space-1);
+}
+.sb-cell{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-1);
+  padding:2px var(--space-2);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  border-right:var(--border-w) solid var(--line);
+  border-bottom:var(--border-w) solid var(--line);
+  white-space:nowrap;
+}
+.sb-cell:nth-child(3n){border-right:none}
+.sb-cell:nth-child(n+4){border-bottom:none}
+.sb-cell b{
+  color:var(--fg);
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
+  font-weight:700;
+  font-size:var(--fs-micro);
+}
+.sb-cell.is-cash b{color:var(--accent)}
+
+/* Progress strip */
+.hud-prog{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  margin-top:var(--space-1);
+}
+.prog-label{
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  white-space:nowrap;
+}
+.prog-label b{
+  color:var(--fg);
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
+}
+.prog-track{
+  flex:1;
+  height:4px;
+  background:var(--bar-track);
+  position:relative;
+  overflow:hidden;
+  border-radius:1px;
+}
+.prog-fill{
+  display:block;
+  height:100%;
+  width:16.67%;
+  background:var(--accent);
+}
+
+/* Main broadcast column */
+main.wrap{
+  max-width:520px;
+  margin:0 auto;
+  padding:var(--space-4) var(--space-4) var(--space-6);
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-5);
+}
+
+/* 2. Broadcast Feed + 3. Lower-Third Decision Unit */
+.broadcast-unit{
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-card);
+  background:var(--panel);
+  overflow:hidden;
+}
+.signal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-3);
+  background:var(--panel-2);
+  border-bottom:var(--border-w) solid var(--line);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+}
+.signal-header .en{font-weight:700;color:var(--fg)}
+.signal-frame{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  background:var(--bg);
+}
+.signal-rail{
+  flex:1;
+  min-width:var(--space-2);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:var(--space-2) 0;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      var(--line) 0 1px,
+      transparent 1px 12px
+    );
+  opacity:.7;
+}
+.signal-rail.left{border-right:var(--border-w) solid var(--line)}
+.signal-rail.right{border-left:var(--border-w) solid var(--line)}
+.stage-box{
+  position:relative;
+  width:320px;
+  height:180px;
+  flex:0 0 320px;
+  background:var(--bg);
+}
+.stage-box canvas{
+  display:block;
+  width:320px;
+  height:180px;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+.live-tag{
+  position:absolute;
+  top:var(--space-2);
+  left:var(--space-2);
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-2);
+  background:var(--panel-live);
+  border:var(--border-w) solid var(--line);
+  font-size:var(--fs-micro);
+  font-weight:700;
+  color:var(--fg);
+  line-height:1.2;
+}
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--live);
+  flex:0 0 8px;
+}
+.signal-stripes{
+  height:4px;
+  background:linear-gradient(
+    90deg,
+    var(--accent) 0 42%,
+    var(--line-2) 42% 68%,
+    var(--fg) 68% 84%,
+    var(--bg-2) 84% 100%
+  );
+  border-top:var(--border-w) solid var(--line);
+  border-bottom:var(--border-w) solid var(--line);
+}
+
+/* Lower-Third Narrative Strip */
+.lower-third{
+  padding:var(--space-3) var(--space-3) var(--space-4);
+  background:var(--panel);
+  border-left:4px solid var(--accent);
+}
+.lt-kicker{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:var(--space-2);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  margin-bottom:var(--space-1);
+}
+.lt-sector{
+  color:var(--accent);
+  font-weight:700;
+}
+.lt-title{
+  margin:0 0 var(--space-1);
+  font-family:var(--font-display);
+  font-stretch:condensed;
+  font-weight:800;
+  font-size:var(--fs-title);
+  line-height:1.25;
+  letter-spacing:-0.02em;
+  color:var(--fg);
+}
+.lt-body{
+  margin:0;
+  font-size:var(--fs-body);
+  line-height:1.5;
+  color:var(--fg-muted);
+}
+
+/* Team Radio Channels (Options) */
+.radio-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:var(--space-2) var(--space-3);
+  border-top:var(--border-w) solid var(--line);
+  background:var(--panel-2);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+}
+.radio-list{
+  display:flex;
+  flex-direction:column;
+  border-top:var(--border-w) solid var(--line);
+}
+.radio-opt{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  width:100%;
+  min-height:56px;
+  padding:var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  background:var(--panel);
+  border:none;
+  border-bottom:var(--border-w) solid var(--line);
+  color:var(--fg);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:background .12s ease;
+}
+.radio-opt:last-child{border-bottom:none}
+.radio-opt::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:6px;
+}
+.radio-opt.risk-ok::before{background:var(--ok)}
+.radio-opt.risk-mid::before{
+  background:repeating-linear-gradient(
+    180deg,
+    var(--warn) 0 6px,
+    transparent 6px 10px
+  );
+}
+.radio-opt.risk-hi::before{
+  background:repeating-linear-gradient(
+    -45deg,
+    var(--danger) 0 4px,
+    var(--bg-2) 4px 8px
+  );
+}
+.radio-opt:hover,.radio-opt:focus-visible{
+  background:var(--hover-bg);
+  outline:none;
+}
+.radio-opt:focus-visible{
+  box-shadow:inset 0 0 0 2px var(--accent);
+}
+.radio-opt[aria-pressed="true"]{
+  background:var(--panel-2);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+.ch-idx{
+  flex:0 0 28px;
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
+  font-size:var(--fs-micro);
+  font-weight:700;
+  color:var(--accent);
+}
+.ch-main{
+  flex:1;
+  min-width:0;
+}
+.ch-title{
+  display:block;
+  font-size:var(--fs-body);
+  font-weight:700;
+  line-height:1.3;
+  color:var(--fg);
+}
+.ch-sub{
+  display:block;
+  font-size:var(--fs-micro);
+  line-height:1.35;
+  color:var(--fg-muted);
+  font-variant-numeric:tabular-nums;
+}
+.ch-risk{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  padding:var(--space-1) var(--space-2);
+  font-size:var(--fs-micro);
+  font-weight:700;
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  border-left:2px solid currentColor;
+}
+.ch-risk.ok{color:var(--ok);background:var(--panel-ok)}
+.ch-risk.mid{color:var(--warn);background:var(--panel-warn)}
+.ch-risk.hi{color:var(--danger);background:var(--panel-danger)}
+
+/* 4. Chapter Report Card (Broadcast Telemetry Graphic) */
+.report-card{
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-card);
+  background:var(--panel);
+  overflow:hidden;
+}
+.report-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  background:var(--panel-2);
+  border-bottom:var(--border-w) solid var(--line);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+}
+.report-bar .en{color:var(--accent);font-weight:700}
+.report-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-3);
+  padding:var(--space-3) var(--space-4);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.report-head-text{min-width:0;flex:1}
+.report-title{
+  margin:0 0 var(--space-1);
+  font-family:var(--font-display);
+  font-stretch:condensed;
+  font-weight:800;
+  font-size:var(--fs-display);
+  line-height:1.2;
+  letter-spacing:-0.02em;
+  color:var(--fg);
+}
+.report-summary{
+  margin:0;
+  font-size:var(--fs-body);
+  color:var(--fg-muted);
+}
+.report-summary b{
+  color:var(--fg);
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
+}
+.grade-box{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:56px;
+  padding:var(--space-2) var(--space-3);
+  border:var(--border-w) solid var(--accent);
+  background:var(--panel-2);
+  text-align:center;
+}
+.grade-box .en{
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  line-height:1.1;
+}
+.grade-val{
+  font-family:var(--font-num);
+  font-size:var(--fs-title);
+  font-weight:700;
+  color:var(--accent);
+  line-height:1.2;
+}
+
+/* 2x4 Telemetry Matrix */
+.telemetry-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.tm-item{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:var(--space-2) var(--space-3);
+  border-right:var(--border-w) solid var(--line);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.tm-item:nth-child(2n){border-right:none}
+.tm-k{
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+}
+.tm-v{
+  font-size:var(--fs-body);
+  font-weight:600;
+  color:var(--fg);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Non-clickable status flags (ticker style, clearly distinct from buttons) */
+.status-strip{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-2) var(--space-3);
+  padding:var(--space-3) var(--space-4);
+  border-bottom:var(--border-w) solid var(--line);
+  background:var(--panel-2);
+}
+.status-flag{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  padding-left:var(--space-2);
+  border-left:2px solid var(--accent);
+}
+.report-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:var(--space-2) var(--space-4);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  font-variant-numeric:tabular-nums;
+}
+.report-foot b{color:var(--fg);font-family:var(--font-num)}
+
+/* 5. Action Buttons */
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-2);
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  padding:var(--space-3) var(--space-4);
+  font-family:var(--font-display);
+  font-size:var(--fs-body);
+  font-weight:700;
+  text-decoration:none;
+  border-radius:var(--radius-btn);
+  border:var(--border-w) solid var(--accent);
+  background:var(--accent);
+  color:var(--accent-ink);
+  cursor:pointer;
+}
+.btn:hover,.btn:focus-visible{
+  filter:brightness(1.06);
+  outline:2px solid var(--fg);
+  outline-offset:2px;
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--fg);
+  border:var(--border-w) solid var(--line-2);
+  font-weight:600;
+}
+.btn.ghost:hover,.btn.ghost:focus-visible{
+  background:var(--hover-bg);
+  border-color:var(--accent);
+  filter:none;
+}
+
+@media (min-width:540px){
+  .hud-inner,main.wrap{max-width:560px}
+  .stage-box,.stage-box canvas{width:480px;height:270px;flex-basis:480px}
+  .actions{flex-direction:row}
+  .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- 1. HUD 條（轉播計分板） -->
+<header class="hud" aria-label="轉播計分板">
+  <div class="hud-inner">
+    <div class="hud-top">
+      <a class="hud-back" href="../index.html">← 主頁</a>
+      <div class="brand"><span class="brand-bar" aria-hidden="true"></span><span class="en">CAREER NOTES</span></div>
+      <div class="hud-age"><span class="num">14</span> 歲</div>
+    </div>
+    <div class="scoreboard" aria-label="車手狀態">
+      <div class="sb-cell"><span>速度</span><b>50</b></div>
+      <div class="sb-cell"><span>穩定</span><b>48</b></div>
+      <div class="sb-cell"><span>攻擊</span><b>51</b></div>
+      <div class="sb-cell"><span>續航</span><b>50</b></div>
+      <div class="sb-cell is-cash"><span><span class="en">CASH</span></span><b>13.5 萬</b></div>
+      <div class="sb-cell"><span><span class="en">FAME</span></span><b>5</b></div>
+    </div>
+    <div class="hud-prog">
+      <span class="prog-label"><span class="en">SECTOR</span> · <b>1/6</b> 決策</span>
+      <div class="prog-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6" aria-label="決策進度 1/6"><i class="prog-fill"></i></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 2. 像素舞台（16:9 現場訊號框） + 3. 決策卡（下三分之一資訊條＋無線電頻道選項） -->
+  <section class="broadcast-unit" aria-labelledby="cardTitle">
+    <div class="signal-header">
+      <span class="en">CH-01 // SIGNAL FEED</span>
+      <span class="num">TC 00:14:01</span>
+    </div>
+    <div class="signal-frame">
+      <div class="signal-rail left" aria-hidden="true"></div>
+      <div class="stage-box">
+        <canvas id="stage" width="160" height="90" aria-hidden="true"></canvas>
+        <div class="live-tag"><span class="live-dot" aria-hidden="true"></span><span><span class="en">LIVE</span> · 車房</span></div>
+      </div>
+      <div class="signal-rail right" aria-hidden="true"></div>
+    </div>
+    <div class="signal-stripes" aria-hidden="true"></div>
+
+    <div class="lower-third">
+      <div class="lt-kicker">
+        <span class="en lt-sector">SECTOR 01</span>
+        <span>14 歲 · 阿俊 · 屋邨 · <span class="num">1 / 6</span></span>
+      </div>
+      <h1 class="lt-title" id="cardTitle">二手胎</h1>
+      <p class="lt-body">車房有六條二手胎，紋深淺唔一。一套新胎要兩萬蚊。</p>
+    </div>
+
+    <div class="radio-head">
+      <span class="en">TEAM RADIO // CHANNELS</span>
+      <span id="radioState">等待指示</span>
+    </div>
+    <div class="radio-list" role="group" aria-label="隊無線電頻道選項">
+      <button type="button" class="radio-opt risk-ok" aria-pressed="false" data-ch="CH1 · 買新胎">
+        <span class="ch-idx">01</span>
+        <span class="ch-main">
+          <span class="ch-title">買新胎</span>
+          <span class="ch-sub">現金 −1.6 萬 · 車況 +8</span>
+        </span>
+        <span class="ch-risk ok"><span aria-hidden="true">●</span> 無風險</span>
+      </button>
+      <button type="button" class="radio-opt risk-mid" aria-pressed="false" data-ch="CH2 · 揀四條最厚">
+        <span class="ch-idx">02</span>
+        <span class="ch-main">
+          <span class="ch-title">揀四條最厚</span>
+          <span class="ch-sub">現金 −0.6 萬 · 車況 +3</span>
+        </span>
+        <span class="ch-risk mid"><span aria-hidden="true">▲</span> 成功率 50%</span>
+      </button>
+      <button type="button" class="radio-opt risk-hi" aria-pressed="false" data-ch="CH3 · 六條照用">
+        <span class="ch-idx">03</span>
+        <span class="ch-main">
+          <span class="ch-title">六條照用</span>
+          <span class="ch-sub">現金 −0 元 · 車況 0</span>
+        </span>
+        <span class="ch-risk hi"><span aria-hidden="true">■</span> 成功率 42%</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. 章節報告卡 -->
+  <section class="report-card" aria-labelledby="reportTitle">
+    <div class="report-bar">
+      <span>20 歲，第一章報告</span>
+      <span class="en">STATUS // REPORT</span>
+    </div>
+    <div class="report-head">
+      <div class="report-head-text">
+        <h2 class="report-title" id="reportTitle">有人等你</h2>
+        <p class="report-summary">賽季評分 <b>40</b></p>
+      </div>
+      <div class="grade-box" aria-label="評級 A">
+        <span class="en">GRADE</span>
+        <span class="grade-val">A</span>
+      </div>
+    </div>
+
+    <div class="telemetry-grid">
+      <div class="tm-item"><span class="tm-k">角色</span><span class="tm-v">阿俊</span></div>
+      <div class="tm-item"><span class="tm-k">七年得分</span><span class="tm-v">40</span></div>
+      <div class="tm-item"><span class="tm-k">最強</span><span class="tm-v">速度 79</span></div>
+      <div class="tm-item"><span class="tm-k">最弱</span><span class="tm-v">導航 34</span></div>
+      <div class="tm-item"><span class="tm-k">路線</span><span class="tm-v">F4</span></div>
+      <div class="tm-item"><span class="tm-k">牌照</span><span class="tm-v">棍波</span></div>
+      <div class="tm-item"><span class="tm-k">宿敵</span><span class="tm-v">未定</span></div>
+      <div class="tm-item"><span class="tm-k">下一章</span><span class="tm-v">待續</span></div>
+    </div>
+
+    <div class="status-strip" aria-label="章節狀態標籤">
+      <span class="status-flag">未有席位</span>
+      <span class="status-flag">轉換機會未用</span>
+      <span class="status-flag">試駕邀請</span>
+      <span class="status-flag">街頭名聲</span>
+    </div>
+
+    <div class="report-foot">
+      <span>本局里程 <b>224</b> 公里</span>
+      <span class="en">END OF TRANSMISSION</span>
+    </div>
+  </section>
+
+  <!-- 5. 按鈕 -->
+  <div class="actions">
+    <button type="button" class="btn" id="btnContinue">繼續</button>
+    <a class="btn ghost" href="../index.html">← 主頁</a>
+  </div>
+</main>
+
+<script src="../career-px.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('stage');
+  if (window.PX && canvas) {
+    PX.still(canvas, 'garage', { veh: 'kart' });
+  }
+  var opts = document.querySelectorAll('.radio-opt');
+  var statusEl = document.getElementById('radioState');
+  opts.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      opts.forEach(function(o){ o.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      if (statusEl) statusEl.textContent = '已鎖定：' + btn.getAttribute('data-ch');
+    });
+  });
+})();
+</script>
+</body>
+</html>

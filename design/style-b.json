@@ -1,0 +1,21 @@
+{
+  "key": "b",
+  "name": "深夜轉播包裝",
+  "name_en": "Broadcast Graphics Package",
+  "tagline": "訊號框加下三分之一，將決定播成直播。",
+  "mood": "深夜轉播車內的監看器，冷色訊號條與半透明計分板把車房畫面框成現場直播。玩家站在轉播台前讀取遙測與無線電頻道，每個選擇即時寫入賽道訊號。",
+  "palette": {
+    "bg": "#081326",
+    "panel": "#102140",
+    "fg": "#eff5fc",
+    "accent": "#3bc9f6",
+    "danger": "#ff8075",
+    "ok": "#86f7ce"
+  },
+  "type": {
+    "display": "ui-sans-serif, system-ui, -apple-system, \"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif",
+    "body": "ui-sans-serif, system-ui, -apple-system, \"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif",
+    "num": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, \"Liberation Mono\", monospace"
+  },
+  "notes": "1. 深海藍訊號底配單一冷青強調色，直播紅嚴格保留給 LIVE 指示燈；2. 16:9 像素訊號整數倍放大並緊接下三分之一資訊條與單行無線電頻道選項；3. 風險並用明度階、形狀符號與斜紋區分，數值全用等寬字體且不可點狀態標籤絕不做成按鈕方框。"
+}

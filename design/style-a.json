@@ -1,0 +1,21 @@
+{
+  "key": "a",
+  "name": "維修牆簡報板",
+  "name_en": "Pit-wall Editorial",
+  "tagline": "坐在維修牆前讀數據下判斷的賽前簡報板",
+  "mood": "玩家不落場駕駛，只在維修牆前審視現場影像與遙測數字做抉擇。每一張決策卡與章節報告都是一頁冷靜克制的賽前簡報，而非遊戲彈窗。",
+  "palette": {
+    "bg": "#0c1424",
+    "panel": "#152238",
+    "fg": "#eef1f6",
+    "accent": "#f0be4d",
+    "danger": "#eb6d5a",
+    "ok": "#74dca6"
+  },
+  "type": {
+    "display": "\"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "body": "\"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "num": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace"
+  },
+  "notes": "1. 底色採真正 midnight navy 分層配 1px 髮線（邊框對比 ≥3:1），移除 2px 硬黑陰影與假按鈕徽章；2. 金色收窄為只做主行動按鈕與玩家自身數值，風險改用琥珀明度階與 ●/▲/■ 幾何符號區分，紅僅留給致命狀態；3. 中文標題採系統無襯線真粗體並取消字距，所有數字統一等寬 tabular-nums 且全頁字級 ≥12px。"
+}
