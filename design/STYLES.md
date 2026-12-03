@@ -6,7 +6,7 @@
 
 1. 比較：開 `design/compare.html`（六格 390px 全頁並排），或直接開 `design/style-<key>.html`。六頁內容、數字、文案完全相同，只有顏色、字體、間距、構圖規則不同。
 2. 揀一個 key：`a` 維修牆簡報板、`b` 深夜轉播包裝、`c` 車手手帳、`d` 霓虹街機、`e` 藍晒技術圖、`f` 絲網印刷海報。
-3. 推上全站：`python3 tools/style_tokens.py <key>` → 產生 `design/tokens.css`；同時把 `AGENTS.md` 的 Lock 行改成該風格名。
+3. 推上全站：`python3 tools/style_tokens.py <key>` → 產生 `design/tokens.css`；分角色就用 `--as game`／`--as poster`（見 4b）。同時把 `AGENTS.md` 的 Lock 行改成該風格名。
 
 未揀之前，`main` 的視覺仍然係方向 A（見 `AGENTS.md`），`design/style-*.html` 只係候選，唔影響 live。
 
@@ -48,6 +48,25 @@
 | f | 絲網印刷海報 Screen-print | 兩色粗字大色塊的賽事海報 | 米白紙 `#efe7d6` | 深墨黑／橙紅 | 極粗緊排中文 | 塊面式版面、粗分隔線、實心／空心／斜紋風險階、巨型評級字母 |
 
 每個風格的完整 palette、type stack 同三條核心規則寫在 `design/style-<key>.json`，值以該檔為準。
+
+## 4b. 已定組合：e（遊戲）＋ f（海報）
+
+2026-12-03 負責人決定兩個方向都保留，按**版面角色**分工，唔係二選一：
+
+| 版面 | 風格 | token 檔 | 理由 |
+|---|---|---|---|
+| `career.html` 全部遊戲畫面（intro／分配／決策卡／賽道／章節報告） | e 藍晒技術圖 | `design/tokens-game.css` | 高資訊密度、要讀數字同情境，工程文件語言最襯 |
+| `index.html` 主頁 hub（成就牆、技能店、封面） | f 絲網印刷海報 | `design/tokens-poster.css` | 瀏覽同炫耀成就為主，海報語言最搶眼 |
+| 任何未來的宣傳頁／單頁分享 | f | `design/tokens-poster.css` | 同上 |
+
+規則：
+
+1. **一頁只可以用一套 token。** 跨頁出現兩種風格係設計意圖（工作文件 vs 海報），同頁混用即係違規。
+2. 產生方式：`python3 tools/style_tokens.py e --as game`、`python3 tools/style_tokens.py f --as poster`。手改 token 檔一律當缺陷。
+3. 兩套 token 都係 30 個同名變數，所以元件 CSS 可以共用；換頁只換 token 檔，唔換結構。
+4. `AGENTS.md` 的 Lock 行改成兩行：`Visual direction — game: e (blueprint); hub: f (screen-print)`。
+5. 逐步套用：先改 token 引入，再逐段把硬編顏色換成變數；每段跑 `tools/play_test.py`，全部完成再跑
+   `tools/card_audit.py`、`tools/run_fixtures.py`、`tools/race_engine_test.py`，最後上 live 對 sha。
 
 ## 5. 全站硬規則（任何風格都適用）
 
