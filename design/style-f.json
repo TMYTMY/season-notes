@@ -1,0 +1,21 @@
+{
+  "key": "f",
+  "name": "絲網印刷海報",
+  "name_en": "Screen-print race poster",
+  "tagline": "兩色粗字大色塊，貼在車房門口的賽事海報",
+  "mood": "每張決策卡都是一張只印深墨與橙紅兩色的絲網海報，粗黑框線與網點套印邊緣如貼在車房門口的賽事告示。深色像素場景以黑框配橙紅標籤壓成照片格，章節結算則直接延展為海報下半部的賽果欄。",
+  "palette": {
+    "bg": "#f1e6cf",
+    "panel": "#f7f0e0",
+    "fg": "#151311",
+    "accent": "#b43410",
+    "danger": "#b43410",
+    "ok": "#151311"
+  },
+  "type": {
+    "display": "\"DejaVu Sans\", \"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif",
+    "body": "-apple-system, BlinkMacSystemFont, \"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", \"DejaVu Sans\", sans-serif",
+    "num": "ui-monospace, \"SFMono-Regular\", \"DejaVu Sans Mono\", Menlo, Consolas, monospace"
+  },
+  "notes": "1. 嚴格維持暖米白紙底（#f1e6cf）、深墨黑（#151311）與單一橙紅（#b43410）兩色套印，不混入第三色相，全頁文字對比均 ≥4.9:1。\n2. 風險以空心（● 無風險）、斜紋（▲ 中風險）、實心（■ 高風險）三種填法配形狀區分，色弱或灰階環境皆可一眼辨識。\n3. 2–3px 粗黑分隔線與大色塊構成海報版面，像素舞台鎖死整數 2×（320×180）照片格，評級字母佔賽果欄版心三分之一，按鈕與靜態標籤造型徹底區隔。"
+}

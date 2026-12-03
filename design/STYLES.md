@@ -4,8 +4,8 @@
 
 ## 1. 三個步驟
 
-1. 比較：開 `design/compare.html`（三格 390px 全頁並排），或直接開 `design/style-a.html`、`style-b.html`、`style-c.html`。三頁內容、數字、文案完全相同，只有顏色、字體、間距、構圖規則不同。
-2. 揀一個 key：`a`＝維修牆簡報板、`b`＝深夜轉播包裝、`c`＝車手手帳。
+1. 比較：開 `design/compare.html`（六格 390px 全頁並排），或直接開 `design/style-<key>.html`。六頁內容、數字、文案完全相同，只有顏色、字體、間距、構圖規則不同。
+2. 揀一個 key：`a` 維修牆簡報板、`b` 深夜轉播包裝、`c` 車手手帳、`d` 霓虹街機、`e` 藍晒技術圖、`f` 絲網印刷海報。
 3. 推上全站：`python3 tools/style_tokens.py <key>` → 產生 `design/tokens.css`；同時把 `AGENTS.md` 的 Lock 行改成該風格名。
 
 未揀之前，`main` 的視覺仍然係方向 A（見 `AGENTS.md`），`design/style-*.html` 只係候選，唔影響 live。
@@ -36,13 +36,16 @@
 - `--border-w` 預設 1px；用 2px 以上就要有理由（例如選中狀態）。
 - 全部頁面顏色同尺寸只可以經這些變數或由它們 `calc()` 推導；頁面內散落硬編 hex 視為缺陷。
 
-## 4. 三個候選
+## 4. 六個候選
 
 | key | 名稱 | 定位 | 底色 | 強調色 | 標題字體 | 構圖規則 |
 |---|---|---|---|---|---|---|
 | a | 維修牆簡報板 Pit-wall Editorial | 玩家坐在維修牆前讀數據下判斷，每張卡係一頁賽前簡報 | `#0c1424` midnight navy | `#f0be4d` 琥珀金 | 系統無襯線真粗體 | 像素舞台＝簡報頂部現場照（細白邊、內部 1px 分隔），資料用左右兩欄小表 |
 | b | 深夜轉播包裝 Broadcast Graphics | 每個決定係一段直播，像素場景係現場訊號 | `#081326` 深海藍 | `#3bc9f6` 冷青 | 窄體大寫拉丁＋中文粗體緊排 | 16:9 訊號框＋下三分之一資訊條；選項做成無線電頻道單行（序號＋成功率） |
 | c | 車手手帳 Paddock Notebook | 少年車手七年的筆記本與剪報 | `#f4f1e8` 暖紙 | `#d8e468` 螢光黃綠 | 系統襯線 | 單欄闊留白、虛線分隔筆記條目；深色像素相片係全頁唯一深色方塊 |
+| d | 霓虹街機 Neon Arcade | 凌晨街頭手掣面板＋CRT 監看器 | `#08070d` 近黑 | `#ff45a2` 洋紅／`#2ef2ff` 電光青 | 等寬粗體大寫 | 斜切角面板、CRT 框、街機選單（游標＋風險格） |
+| e | 藍晒技術圖 Blueprint | 車房牆上的工程圖紙，讀尺寸料號落決定 | `#1d3f6e` 晒圖藍 | 米白線稿／朱紅印章 | 等寬大寫 | 極淡方格網、現場照＋`FIG. 1` 圖說、零件表選項、簽核表報告 |
+| f | 絲網印刷海報 Screen-print | 兩色粗字大色塊的賽事海報 | 米白紙 `#efe7d6` | 深墨黑／橙紅 | 極粗緊排中文 | 塊面式版面、粗分隔線、實心／空心／斜紋風險階、巨型評級字母 |
 
 每個風格的完整 palette、type stack 同三條核心規則寫在 `design/style-<key>.json`，值以該檔為準。
 
@@ -76,15 +79,17 @@ cd /opt/data/work/season-notes
 python3 tools/style_tokens.py <key> --check                       # token 齊全
 python3 tools/style_compare.py                                    # 比較頁可重建
 PLAYWRIGHT_CHROME_PATH=/opt/data/.agent-browser/browsers/chrome-151.0.7922.71/chrome \
+  /opt/data/.venv/bin/python tools/style_audit.py --all                # 六頁硬規則逐頁驗
+PLAYWRIGHT_CHROME_PATH=/opt/data/.agent-browser/browsers/chrome-151.0.7922.71/chrome \
   /opt/data/.venv/bin/python tools/play_test.py --door f4 --seed 11   # 實跑一局＋390px＋44px
 PLAYWRIGHT_CHROME_PATH=… python3 tools/card_audit.py --file career.html
 ```
 
-樣板頁本身的 390px 檢查：`scrollWidth===390`、零 `http` resource entry、canvas `clientWidth/160 === 2`、無 pageerror。
+`tools/style_audit.py` 就係這條的執行版：390 無溢出、零 http 請求、canvas 整數 ≥2×、可點區域 ≥44px、文字對比 ≥4.5:1（大字 ≥3:1）、無 pageerror，全部逐頁印出數字；任何一項肥佬 exit 1。改任何樣板頁之後跑一次，唔准靠肉眼睇圖落結論。
 
 ## 8. 禁止
 
-- 唔准自創第四個風格；要新方向就先加 `design/style-<newkey>.html` 並在本文登記，再交負責人揀。
+- 唔准自創第七個風格；要新方向就先加 `design/style-<newkey>.html` 並在本文登記，再交負責人揀。
 - 唔准手改 `design/tokens.css`；唔准在頁面內繞過 token 寫死顏色。
 - 唔准同時推兩個風格上 `main`；`AGENTS.md` 的 Lock 行只可以指向一個 key。
 - 唔准為咗令檢查變綠而放寬上面第 5 節任何一條。
