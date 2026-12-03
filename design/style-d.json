@@ -1,0 +1,21 @@
+{
+  "key": "d",
+  "name": "霓虹街機",
+  "name_en": "Neon Arcade",
+  "tagline": "凌晨街頭手掣面板配 CRT 像素監看器",
+  "mood": "凌晨街頭車房的街機控制檯，近黑機身配上霓虹洋紅與電光青細邊，將每次決策化作手掣選單指令。像素場景嵌入內陰影與極淡掃描線的 CRT 監看框內，以克制微光維持冷靜易讀的資訊層級。",
+  "palette": {
+    "bg": "#08070d",
+    "panel": "#141122",
+    "fg": "#f5f2ff",
+    "accent": "#ff45a2",
+    "danger": "#ff643d",
+    "ok": "#5cffaa"
+  },
+  "type": {
+    "display": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, \"DejaVu Sans Mono\", \"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif",
+    "body": "\"PingFang TC\", \"Noto Sans CJK TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "num": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, \"DejaVu Sans Mono\", monospace"
+  },
+  "notes": "1. 近黑機身底色配霓虹洋紅與電光青雙強調，所有 1px 斜切角邊框對比 ≥3.6:1、文字對比 ≥5.4:1，微光僅作點綴而不替代層級。\n2. 像素舞台採嚴格整數倍放大（2×／3×）置於 CRT 掃描線框內，LIVE 標籤以靜態雙線方塊呈現閃爍感且不使用真動畫。\n3. 決策選項採左游標 ▶ 配右風險遙測格，風險以明度差、●／▲／■ 符號及實線／虛線／斜紋區分；不可點數值與標籤絕不套用按鈕外框。"
+}

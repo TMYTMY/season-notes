@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Career Notes — 風格 F：絲網印刷海報</title>
+<style>
+:root{
+  /* 嚴格兩色套印（深墨黑 ＋ 橙紅）＋ 一色暖米白紙底 */
+  --bg:#f1e6cf;
+  --bg-2:#e6d7b9;
+  --panel:#f7f0e0;
+  --panel-2:#eadcc1;
+  --line:#151311;
+  --line-2:#524b43;
+  --fg:#151311;
+  --fg-muted:#443e37;
+  --accent:#b43410;
+  --accent-ink:#f7f0e0;
+  --ok:#151311;
+  --warn:#151311;
+  --danger:#b43410;
+
+  /* 字體堆疊（離線系統字體，中文不經等寬字型回退） */
+  --font-display:"DejaVu Sans","PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --font-body:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei","DejaVu Sans",sans-serif;
+  --font-num:ui-monospace,"SFMono-Regular","DejaVu Sans Mono",Menlo,Consolas,monospace;
+
+  /* 印刷銳角與粗框 */
+  --radius-card:0px;
+  --radius-btn:0px;
+  --border-w:3px;
+
+  /* 4px 基準間距系統 */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:24px;
+  --space-6:32px;
+
+  /* 嚴謹字級系統（全頁最小 12px） */
+  --fs-display:52px;
+  --fs-title:20px;
+  --fs-body:15px;
+  --fs-label:13px;
+  --fs-micro:12px;
+
+  /* 推導印刷材質、套印偏移與斜紋（零硬編色碼） */
+  --shadow-ink:5px 5px 0 var(--line);
+  --shadow-btn:4px 4px 0 var(--line);
+  --shadow-sm:2px 2px 0 var(--line);
+  --hatch-warn:repeating-linear-gradient(-45deg,var(--warn) 0 4px,var(--bg) 4px 8px);
+  --halftone-ink:radial-gradient(color-mix(in srgb,var(--fg) 22%,transparent) 1.25px,transparent 1.25px);
+  --halftone-accent:radial-gradient(color-mix(in srgb,var(--fg) 28%,transparent) 1.5px,transparent 1.5px);
+  --paper-grain:radial-gradient(color-mix(in srgb,var(--fg) 4%,transparent) 1px,transparent 1px);
+  --rough-edge:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 6px,var(--line) 6px 11px,transparent 11px 14px);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{
+  background-color:var(--bg);
+  background-image:var(--paper-grain);
+  background-size:6px 6px;
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+}
+
+.latin{letter-spacing:.1em;text-transform:uppercase}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-weight:700}
+
+/* ─── 頂部 HUD：緊湊海報報頭與 3×2 靜態規格表 ─── */
+header.hud{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background-color:var(--bg);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.hud-inner{
+  max-width:390px;
+  margin:0 auto;
+}
+.hud-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-3);
+}
+.hud-home{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 var(--space-3);
+  border:2px solid var(--line);
+  border-radius:var(--radius-btn);
+  background-color:var(--panel);
+  color:var(--fg);
+  font-size:var(--fs-label);
+  font-weight:800;
+  text-decoration:none;
+  box-shadow:var(--shadow-sm);
+  white-space:nowrap;
+  transition:transform .08s ease,box-shadow .08s ease,background-color .1s ease;
+}
+.hud-home:hover{background-color:var(--bg-2)}
+.hud-home:active{transform:translate(2px,2px);box-shadow:none}
+.hud-home:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  font-family:var(--font-display);
+  font-size:var(--fs-label);
+  font-weight:900;
+  line-height:1.1;
+  color:var(--fg);
+  white-space:nowrap;
+}
+.brand-mark{
+  width:10px;
+  height:10px;
+  background-color:var(--accent);
+  border:2px solid var(--line);
+  flex:0 0 auto;
+}
+
+.age-stamp{
+  display:inline-flex;
+  align-items:baseline;
+  gap:var(--space-1);
+  padding:var(--space-1) var(--space-2);
+  background-color:var(--fg);
+  color:var(--panel);
+  font-size:var(--fs-label);
+  font-weight:700;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.age-stamp .num{font-size:var(--fs-title);line-height:1}
+
+/* 3×2 靜態印刷規格欄（絕非按鈕造型，消除孤行） */
+.hud-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:2px solid var(--line);
+  background-color:var(--panel);
+}
+.stat-cell{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-1);
+  padding:calc(var(--space-1) / 2) var(--space-2);
+  border-right:1px solid var(--line-2);
+  border-bottom:1px solid var(--line-2);
+  min-width:0;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.stat-cell:nth-child(3n){border-right:none}
+.stat-cell:nth-child(n+4){border-bottom:none}
+.stat-k{
+  font-size:var(--fs-micro);
+  font-weight:700;
+  color:var(--fg-muted);
+}
+.stat-k.latin{letter-spacing:.03em}
+.stat-v{
+  font-size:var(--fs-body);
+  font-weight:800;
+  color:var(--fg);
+}
+.stat-cell--accent .stat-v{color:var(--accent)}
+.stat-unit{
+  font-family:var(--font-body);
+  font-size:var(--fs-micro);
+  font-weight:700;
+}
+
+/* 明確標示 1/6 決策進度條 */
+.hud-prog{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-3);
+  border-top:2px solid var(--line);
+  background-color:var(--bg-2);
+}
+.prog-track{
+  flex:1;
+  height:10px;
+  border:2px solid var(--line);
+  background-color:var(--panel);
+  background-image:repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(100% / 6 - 1px),
+    var(--line-2) calc(100% / 6 - 1px) calc(100% / 6)
+  );
+  overflow:hidden;
+}
+.prog-fill{
+  display:block;
+  height:100%;
+  width:calc(100% / 6);
+  background-color:var(--accent);
+  border-right:2px solid var(--line);
+}
+.prog-label{
+  font-size:var(--fs-micro);
+  font-weight:800;
+  line-height:1.15;
+  color:var(--fg);
+  white-space:nowrap;
+}
+
+/* ─── 主海報容器（390px 基準） ─── */
+main.poster{
+  max-width:390px;
+  margin:0 auto;
+  padding:var(--space-3) var(--space-3) var(--space-6);
+}
+
+/* ─── 像素舞台：黑框照片格（精確 2×＝320×180）＋ 橙紅標籤 ＋ 校色側條 ─── */
+.stage-plate{
+  display:flex;
+  align-items:stretch;
+  width:100%;
+  border:var(--border-w) solid var(--line);
+  background-color:var(--fg);
+  box-shadow:var(--shadow-ink);
+  margin-bottom:var(--space-3);
+}
+.stage-photo{
+  position:relative;
+  flex:0 0 320px;
+  width:320px;
+  height:180px;
+  overflow:hidden;
+  background-color:var(--fg);
+}
+.stage-photo canvas{
+  display:block;
+  width:320px;
+  height:180px;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+.stage-tag{
+  position:absolute;
+  left:0;
+  top:0;
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  padding:var(--space-1) var(--space-2);
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  border-right:var(--border-w) solid var(--line);
+  border-bottom:var(--border-w) solid var(--line);
+  font-size:var(--fs-micro);
+  font-weight:900;
+  line-height:1.15;
+}
+.live-sq{
+  width:8px;
+  height:8px;
+  background-color:var(--accent-ink);
+  display:inline-block;
+  flex:0 0 auto;
+}
+.stage-margin{
+  flex:1;
+  min-width:0;
+  background-color:var(--panel);
+  border-left:var(--border-w) solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:var(--space-2) 0;
+}
+.reg-mark{
+  width:16px;
+  height:16px;
+  border:2px solid var(--line);
+  border-radius:50%;
+  position:relative;
+}
+.reg-mark::before,.reg-mark::after{
+  content:"";
+  position:absolute;
+  background-color:var(--line);
+}
+.reg-mark::before{left:50%;top:-4px;bottom:-4px;width:2px;transform:translateX(-50%)}
+.reg-mark::after{top:50%;left:-4px;right:-4px;height:2px;transform:translateY(-50%)}
+.plate-code{
+  writing-mode:vertical-rl;
+  font-family:var(--font-num);
+  font-size:var(--fs-micro);
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--fg);
+  line-height:1;
+}
+.ink-swatches{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-1);
+}
+.ink-swatches span{
+  display:block;
+  width:14px;
+  height:10px;
+  border:2px solid var(--line);
+}
+.swatch-k{background-color:var(--fg)}
+.swatch-r{background-color:var(--accent)}
+
+/* ─── 海報卡骨架 ─── */
+.poster-card{
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-card);
+  background-color:var(--panel);
+  box-shadow:var(--shadow-ink);
+}
+.band-ink{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  background-color:var(--fg);
+  color:var(--panel);
+  font-size:var(--fs-micro);
+  font-weight:700;
+  line-height:1.2;
+}
+.band-ticks{
+  display:inline-flex;
+  gap:var(--space-1);
+  flex:0 0 auto;
+}
+.band-ticks i{
+  display:block;
+  width:8px;
+  height:8px;
+  background-color:var(--panel);
+}
+.band-ticks i.r{background-color:var(--accent)}
+
+/* ─── 決策卡：大橙紅色塊壓極粗大標題 ＋ 粗糙網點壓邊 ─── */
+.decision-hero{
+  position:relative;
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  border-top:var(--border-w) solid var(--line);
+  border-bottom:var(--border-w) solid var(--line);
+  padding:var(--space-3) var(--space-4);
+  overflow:hidden;
+}
+.decision-hero::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:4px;
+  background-image:var(--rough-edge);
+  pointer-events:none;
+}
+.decision-hero::after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:76px;
+  background-image:var(--halftone-accent);
+  background-size:6px 6px;
+  border-left:var(--border-w) solid var(--line);
+  pointer-events:none;
+}
+.poster-title{
+  position:relative;
+  z-index:1;
+  margin:0;
+  font-family:var(--font-display);
+  font-size:var(--fs-display);
+  font-weight:900;
+  line-height:.94;
+  letter-spacing:-.04em;
+  color:var(--accent-ink);
+  -webkit-text-stroke:1.1px var(--accent-ink);
+}
+
+.decision-premise{
+  padding:var(--space-3) var(--space-4);
+  background-color:var(--panel);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.decision-premise p{
+  margin:0;
+  font-size:var(--fs-body);
+  font-weight:600;
+  line-height:1.5;
+  color:var(--fg);
+}
+
+/* 三條粗框選項橫幅（左 01/02/03，右風險空心／斜紋／實心） */
+.opts{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-2);
+  padding:var(--space-3);
+  background-color:var(--bg);
+}
+.opt{
+  width:100%;
+  min-height:68px;
+  padding:0;
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr) 100px;
+  align-items:stretch;
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-btn);
+  background-color:var(--panel);
+  color:var(--fg);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  box-shadow:var(--shadow-btn);
+  transition:transform .08s ease,box-shadow .08s ease,background-color .1s ease;
+}
+.opt:hover{background-color:var(--bg-2)}
+.opt:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt[aria-pressed="true"]{
+  background-color:var(--fg);
+  color:var(--panel);
+  transform:translate(2px,2px);
+  box-shadow:2px 2px 0 var(--accent);
+}
+.opt[aria-pressed="true"] .opt-title{color:var(--panel);-webkit-text-stroke:.3px var(--panel)}
+.opt[aria-pressed="true"] .opt-sub{color:var(--bg)}
+
+.opt-idx{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-right:var(--border-w) solid var(--line);
+  font-family:var(--font-num);
+  font-size:var(--fs-title);
+  font-weight:900;
+  line-height:1;
+}
+.opt--safe .opt-idx{
+  background-color:var(--panel);
+  color:var(--ok);
+}
+.opt--mid .opt-idx{
+  background-color:var(--bg);
+  background-image:var(--hatch-warn);
+}
+.opt--mid .idx-plate{
+  display:inline-block;
+  padding:2px var(--space-1);
+  background-color:var(--panel);
+  color:var(--warn);
+  border:2px solid var(--line);
+}
+.opt--high .opt-idx{
+  background-color:var(--danger);
+  color:var(--accent-ink);
+}
+
+.opt-body{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:var(--space-1);
+  padding:var(--space-2);
+  min-width:0;
+}
+.opt-title{
+  font-family:var(--font-display);
+  font-size:17px;
+  font-weight:900;
+  line-height:1.15;
+  color:var(--fg);
+  -webkit-text-stroke:.3px var(--fg);
+}
+.opt-sub{
+  font-size:var(--fs-label);
+  font-weight:600;
+  line-height:1.25;
+  color:var(--fg-muted);
+}
+
+/* 右側風險塊：空心 ● ／ 斜紋 ▲ ／ 實心 ■ */
+.opt-risk{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-left:var(--border-w) solid var(--line);
+  padding:var(--space-1);
+  text-align:center;
+}
+.risk-safe{
+  background-color:var(--panel);
+  color:var(--ok);
+}
+.risk-mid{
+  background-color:var(--bg);
+  background-image:var(--hatch-warn);
+  padding:6px;
+}
+.risk-mid-plate{
+  width:100%;
+  background-color:var(--panel);
+  color:var(--warn);
+  border:2px solid var(--line);
+  padding:3px var(--space-1);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  line-height:1.15;
+}
+.risk-high{
+  background-color:var(--danger);
+  color:var(--accent-ink);
+}
+.risk-top{
+  font-size:var(--fs-micro);
+  font-weight:800;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.risk-safe .risk-top{font-size:var(--fs-label)}
+.risk-pct{
+  font-family:var(--font-num);
+  font-size:17px;
+  font-weight:900;
+  line-height:1.05;
+  margin-top:2px;
+}
+
+/* ─── 海報撕線：粗糙絲網印刷分隔帶 ─── */
+.poster-cut{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  margin:var(--space-5) 0 var(--space-4);
+}
+.cut-bar{
+  flex:1;
+  height:14px;
+  border-top:var(--border-w) solid var(--line);
+  border-bottom:2px dashed var(--line);
+  background-image:var(--halftone-ink);
+  background-size:4px 4px;
+}
+.cut-mark{
+  width:12px;
+  height:12px;
+  background-color:var(--accent);
+  border:2px solid var(--line);
+  transform:rotate(45deg);
+  flex:0 0 auto;
+}
+
+/* ─── 章節報告卡：海報下半部「賽果欄」 ─── */
+.report-hero{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  border-top:var(--border-w) solid var(--line);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.grade-box{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  border-right:var(--border-w) solid var(--line);
+  padding:var(--space-3) var(--space-2);
+  position:relative;
+}
+.grade-box::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:4px;
+  background-image:var(--rough-edge);
+  pointer-events:none;
+}
+.grade-letter{
+  font-family:var(--font-display);
+  font-size:calc(var(--fs-display) * 2);
+  font-weight:900;
+  line-height:.84;
+  color:var(--accent-ink);
+  -webkit-text-stroke:1.8px var(--accent-ink);
+}
+.report-head-col{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+}
+.report-title-wrap{
+  padding:var(--space-3);
+  background-color:var(--panel);
+  flex:1;
+  display:flex;
+  align-items:center;
+}
+.report-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:38px;
+  font-weight:900;
+  line-height:1.04;
+  letter-spacing:-.04em;
+  color:var(--fg);
+  -webkit-text-stroke:.9px var(--fg);
+}
+.report-title .stagger{
+  display:block;
+  padding-left:.72em;
+}
+.report-summary{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  border-top:var(--border-w) solid var(--line);
+  background-color:var(--bg-2);
+  color:var(--fg);
+  font-size:var(--fs-label);
+  font-weight:800;
+}
+.report-summary .num{
+  font-size:24px;
+  line-height:1;
+  color:var(--fg);
+}
+
+/* 2×4 官方賽果資料欄 */
+.report-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  border-bottom:var(--border-w) solid var(--line);
+  background-color:var(--panel);
+}
+.rep-cell{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  border-bottom:1px solid var(--line-2);
+  min-width:0;
+}
+.rep-cell:nth-child(odd){border-right:2px solid var(--line)}
+.rep-cell:nth-last-child(-n+2){border-bottom:none}
+.rep-k{
+  font-size:var(--fs-micro);
+  font-weight:700;
+  color:var(--fg-muted);
+  white-space:nowrap;
+}
+.rep-v{
+  font-size:var(--fs-body);
+  font-weight:800;
+  color:var(--fg);
+  text-align:right;
+  white-space:nowrap;
+}
+
+/* 底部靜態報告標記（非按鈕：無框無陰影，僅虛底線＋墨點） */
+.report-flags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-2) var(--space-3);
+  padding:var(--space-3);
+  background-color:var(--bg);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.flag-mark{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  font-size:var(--fs-label);
+  font-weight:700;
+  line-height:1.3;
+  color:var(--fg);
+  border-bottom:2px dashed var(--line-2);
+  padding-bottom:2px;
+}
+.flag-mark::before{
+  content:"";
+  width:7px;
+  height:7px;
+  background-color:var(--accent);
+  display:inline-block;
+  flex:0 0 auto;
+}
+
+.report-foot{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-2);
+  padding:var(--space-2) var(--space-3);
+  background-color:var(--fg);
+  color:var(--panel);
+  font-size:var(--fs-label);
+  font-weight:700;
+}
+.report-foot .foot-val{
+  font-size:var(--fs-body);
+  font-weight:800;
+}
+.report-foot .num{font-size:var(--fs-title)}
+
+/* ─── 主次行動按鈕（實心主行動置頂，次行動空心在後） ─── */
+.actions{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-3);
+  margin-top:var(--space-4);
+}
+.btn{
+  width:100%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--space-2);
+  border-radius:var(--radius-btn);
+  font-family:var(--font-display);
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .08s ease,box-shadow .08s ease,background-color .1s ease;
+}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn--primary{
+  min-height:54px;
+  padding:var(--space-3) var(--space-4);
+  background-color:var(--accent);
+  color:var(--accent-ink);
+  border:var(--border-w) solid var(--line);
+  box-shadow:var(--shadow-ink);
+  font-size:var(--fs-title);
+  font-weight:900;
+  line-height:1.1;
+}
+.btn--primary::after{
+  content:"→";
+  font-family:var(--font-num);
+  font-weight:900;
+}
+.btn--primary:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--line)}
+
+.btn--ghost{
+  min-height:48px;
+  padding:var(--space-2) var(--space-4);
+  background-color:transparent;
+  color:var(--fg);
+  border:2px solid var(--line);
+  box-shadow:none;
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  font-weight:700;
+  line-height:1.2;
+}
+.btn--ghost:hover{background-color:var(--panel)}
+.btn--ghost:active{transform:translate(1px,1px);background-color:var(--bg-2)}
+
+@media (min-width:560px){
+  body{background-color:var(--bg-2)}
+  .hud-inner,main.poster{max-width:440px}
+  main.poster{
+    background-color:var(--bg);
+    border-left:var(--border-w) solid var(--line);
+    border-right:var(--border-w) solid var(--line);
+    min-height:calc(100vh - 110px);
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-inner">
+    <div class="hud-top">
+      <a class="hud-home" href="../index.html">← 主頁</a>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="latin">CAREER NOTES</span></div>
+      <div class="age-stamp"><span class="num">14</span><span>歲</span></div>
+    </div>
+    <div class="hud-stats" aria-label="角色數值">
+      <div class="stat-cell"><span class="stat-k">速度</span><span class="stat-v num">50</span></div>
+      <div class="stat-cell"><span class="stat-k">穩定</span><span class="stat-v num">48</span></div>
+      <div class="stat-cell"><span class="stat-k">攻擊</span><span class="stat-v num">51</span></div>
+      <div class="stat-cell"><span class="stat-k">續航</span><span class="stat-v num">50</span></div>
+      <div class="stat-cell stat-cell--accent"><span class="stat-k latin">CASH</span><span class="stat-v num">13.5 <span class="stat-unit">萬</span></span></div>
+      <div class="stat-cell"><span class="stat-k latin">FAME</span><span class="stat-v num">5</span></div>
+    </div>
+    <div class="hud-prog" aria-label="決策進度">
+      <div class="prog-track" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6"><i class="prog-fill"></i></div>
+      <div class="prog-label"><span class="num">1/6</span> 決策</div>
+    </div>
+  </div>
+</header>
+
+<main class="poster">
+  <!-- 像素舞台：黑框照片格 ＋ 橙紅 LIVE 標籤 ＋ 套印校色側條 -->
+  <div class="stage-plate">
+    <div class="stage-photo">
+      <canvas id="stageCanvas" width="160" height="90" aria-label="車房像素場景"></canvas>
+      <div class="stage-tag"><span class="live-sq" aria-hidden="true"></span><span class="latin">LIVE</span> · 車房</div>
+    </div>
+    <div class="stage-margin" aria-hidden="true">
+      <div class="reg-mark"></div>
+      <div class="plate-code">FIG.01</div>
+      <div class="ink-swatches">
+        <span class="swatch-k"></span>
+        <span class="swatch-r"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 決策卡：兩色塊面海報 -->
+  <article class="poster-card" aria-labelledby="cardHeading">
+    <div class="band-ink">
+      <span>14 歲 · 阿俊 · 屋邨 · 1 / 6</span>
+      <span class="band-ticks" aria-hidden="true"><i></i><i class="r"></i></span>
+    </div>
+
+    <div class="decision-hero">
+      <h1 class="poster-title" id="cardHeading">二手胎</h1>
+    </div>
+
+    <div class="decision-premise">
+      <p>車房有六條二手胎，紋深淺唔一。一套新胎要兩萬蚊。</p>
+    </div>
+
+    <div class="opts" role="group" aria-label="決策選項">
+      <button type="button" class="opt opt--safe" aria-pressed="false">
+        <span class="opt-idx">01</span>
+        <span class="opt-body">
+          <span class="opt-title">買新胎</span>
+          <span class="opt-sub">現金 <span class="num">−1.6</span> 萬 · 車況 <span class="num">+8</span></span>
+        </span>
+        <span class="opt-risk risk-safe">
+          <span class="risk-top">● 無風險</span>
+        </span>
+      </button>
+
+      <button type="button" class="opt opt--mid" aria-pressed="false">
+        <span class="opt-idx"><span class="idx-plate">02</span></span>
+        <span class="opt-body">
+          <span class="opt-title">揀四條最厚</span>
+          <span class="opt-sub">現金 <span class="num">−0.6</span> 萬 · 車況 <span class="num">+3</span></span>
+        </span>
+        <span class="opt-risk risk-mid">
+          <span class="risk-mid-plate">
+            <span class="risk-top">▲ 成功率</span>
+            <span class="risk-pct">50%</span>
+          </span>
+        </span>
+      </button>
+
+      <button type="button" class="opt opt--high" aria-pressed="false">
+        <span class="opt-idx">03</span>
+        <span class="opt-body">
+          <span class="opt-title">六條照用</span>
+          <span class="opt-sub">現金 <span class="num">−0</span> 元 · 車況 <span class="num">0</span></span>
+        </span>
+        <span class="opt-risk risk-high">
+          <span class="risk-top">■ 成功率</span>
+          <span class="risk-pct">42%</span>
+        </span>
+      </button>
+    </div>
+  </article>
+
+  <!-- 海報上下部粗糙網點撕線 -->
+  <div class="poster-cut" aria-hidden="true">
+    <span class="cut-bar"></span>
+    <span class="cut-mark"></span>
+    <span class="cut-bar"></span>
+  </div>
+
+  <!-- 章節報告卡：海報下半部賽果欄 -->
+  <section class="poster-card" aria-labelledby="reportHeading">
+    <div class="band-ink">
+      <span>20 歲，第一章報告</span>
+      <span class="band-ticks" aria-hidden="true"><i class="r"></i><i></i></span>
+    </div>
+
+    <div class="report-hero">
+      <div class="grade-box" aria-label="評級 A">
+        <div class="grade-letter">A</div>
+      </div>
+      <div class="report-head-col">
+        <div class="report-title-wrap">
+          <h2 class="report-title" id="reportHeading"><span>有人</span><span class="stagger">等你</span></h2>
+        </div>
+        <div class="report-summary">
+          <span>賽季評分</span>
+          <span class="num">40</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="report-grid" aria-label="章節資料">
+      <div class="rep-cell"><span class="rep-k">角色</span><span class="rep-v">阿俊</span></div>
+      <div class="rep-cell"><span class="rep-k">七年得分</span><span class="rep-v num">40</span></div>
+      <div class="rep-cell"><span class="rep-k">最強</span><span class="rep-v">速度 <span class="num">79</span></span></div>
+      <div class="rep-cell"><span class="rep-k">最弱</span><span class="rep-v">導航 <span class="num">34</span></span></div>
+      <div class="rep-cell"><span class="rep-k">路線</span><span class="rep-v num">F4</span></div>
+      <div class="rep-cell"><span class="rep-k">牌照</span><span class="rep-v">棍波</span></div>
+      <div class="rep-cell"><span class="rep-k">宿敵</span><span class="rep-v">未定</span></div>
+      <div class="rep-cell"><span class="rep-k">下一章</span><span class="rep-v">待續</span></div>
+    </div>
+
+    <div class="report-flags" aria-label="章節標記">
+      <span class="flag-mark">未有席位</span>
+      <span class="flag-mark">轉換機會未用</span>
+      <span class="flag-mark">試駕邀請</span>
+      <span class="flag-mark">街頭名聲</span>
+    </div>
+
+    <div class="report-foot">
+      <span>本局里程</span>
+      <span class="foot-val"><span class="num">224</span> 公里</span>
+    </div>
+  </section>
+
+  <!-- 主行動實心置頂，次行動空心在後 -->
+  <div class="actions">
+    <button type="button" class="btn btn--primary" id="btnContinue">繼續</button>
+    <a class="btn btn--ghost" href="../index.html">← 主頁</a>
+  </div>
+</main>
+
+<script src="../career-px.js"></script>
+<script>
+(function(){
+  var cv=document.getElementById('stageCanvas');
+  if(cv && window.PX && typeof PX.still==='function'){
+    PX.still(cv,'garage',{veh:'kart'});
+  }
+  var opts=document.querySelectorAll('.opt');
+  opts.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.getAttribute('aria-pressed')==='true';
+      opts.forEach(function(b){b.setAttribute('aria-pressed','false')});
+      btn.setAttribute('aria-pressed',on?'false':'true');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "key": "e",
+  "name": "藍晒技術圖",
+  "name_en": "Blueprint / Workshop Manual",
+  "tagline": "車房牆上的工程藍圖，讀尺寸料號落決定",
+  "mood": "每一個畫面都是釘在車房牆上的藍晒工程圖紙，標妥料號、尺寸線與檢定規格。玩家不落場駕駛，而是俯身讀圖、判讀風險並蓋章簽核的人。",
+  "palette": {
+    "bg": "#1a3965",
+    "panel": "#17345c",
+    "fg": "#f3efe3",
+    "accent": "#ff7f61",
+    "danger": "#ff7f61",
+    "ok": "#a8f5e6"
+  },
+  "type": {
+    "display": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, \"DejaVu Sans Mono\", \"Noto Sans CJK TC\", \"PingFang TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", sans-serif",
+    "body": "\"Noto Sans CJK TC\", \"PingFang TC\", \"Noto Sans TC\", \"Microsoft JhengHei\", \"DejaVu Sans\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "num": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, \"DejaVu Sans Mono\", monospace"
+  },
+  "notes": "1. 採用中藍晒圖底（#1a3965 / #17345c）配 ≤1.5:1 極淡方格網、米白線稿文字與淡青白尺寸註解，僅以朱紅（#ff7f61）作為唯一暖色用於印章、高風險警示與主行動；2. 像素舞台嚴格 2×/3× 整數倍放大並以白邊現場照片及 FIG. 1 圖說貼於圖紙，決策改排為料號零件表（OPT-01–03）配明度階＋●/▲/■ 符號＋實線／虛線／斜紋區分風險；3. 全頁統一 5 級字級（12–22px）與 4px 基準間距，中文取消大字距，不可點規格與備註一律去除按鈕外框，報告卡以格線簽核表配右下角「已核」朱紅印章收尾。"
+}
