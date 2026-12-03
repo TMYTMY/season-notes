@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Career Notes — Style A：維修牆簡報板</title>
+<style>
+:root{
+  --bg:#0c1424;
+  --bg-2:#101b30;
+  --panel:#152238;
+  --panel-2:#1a2942;
+  --line:#61799e;
+  --line-2:#869ec4;
+  --fg:#eef1f6;
+  --fg-muted:#a8b6cc;
+  --accent:#f0be4d;
+  --accent-ink:#111622;
+  --ok:#74dca6;
+  --warn:#f6d478;
+  --danger:#eb6d5a;
+
+  --font-display:"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-body:"PingFang TC","Noto Sans CJK TC","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-num:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+
+  --radius-card:4px;
+  --radius-btn:4px;
+  --border-w:1px;
+
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+
+  --fs-display:22px;
+  --fs-title:18px;
+  --fs-body:15px;
+  --fs-label:13px;
+  --fs-micro:12px;
+
+  --risk-hi:color-mix(in srgb,var(--warn) 35%,var(--danger));
+  --line-soft:color-mix(in srgb,var(--line) 60%,transparent);
+  --photo-edge:color-mix(in srgb,var(--fg) 62%,transparent);
+  --photo-rule:color-mix(in srgb,var(--fg) 36%,transparent);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  line-height:1.55;
+  letter-spacing:0;
+  -webkit-text-size-adjust:100%;
+}
+
+.num{
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
+}
+.latin{
+  font-family:var(--font-num);
+  letter-spacing:0.08em;
+}
+
+/* 1. Sticky HUD */
+header.hud{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:color-mix(in srgb,var(--bg-2) 95%,transparent);
+  backdrop-filter:blur(8px);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.hud-inner{
+  max-width:480px;
+  margin:0 auto;
+}
+.hud-top{
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  padding:var(--space-1) var(--space-4);
+  min-height:48px;
+}
+.hud-home{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  padding:0 var(--space-3);
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-btn);
+  background:transparent;
+  color:var(--fg);
+  text-decoration:none;
+  font-size:var(--fs-label);
+  font-weight:600;
+  white-space:nowrap;
+}
+.hud-home:hover{
+  border-color:var(--line-2);
+  background:var(--panel);
+}
+.hud-brand{
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  text-transform:uppercase;
+  margin-left:var(--space-1);
+  white-space:nowrap;
+}
+.hud-age{
+  margin-left:auto;
+  font-size:var(--fs-label);
+  font-weight:700;
+  color:var(--accent);
+  white-space:nowrap;
+}
+
+/* Borderless telemetry grid: zero fake-button borders */
+.hud-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:var(--border-w) solid var(--line-soft);
+}
+.stat-cell{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--space-1);
+  padding:var(--space-1) var(--space-3);
+  font-size:var(--fs-micro);
+  border-right:var(--border-w) solid var(--line-soft);
+  border-bottom:var(--border-w) solid var(--line-soft);
+}
+.stat-cell:nth-child(3n){border-right:none}
+.stat-cell:nth-child(n+4){border-bottom:none}
+.stat-k{
+  color:var(--fg-muted);
+  white-space:nowrap;
+}
+.stat-v{
+  color:var(--accent);
+  font-weight:700;
+  font-size:var(--fs-label);
+  white-space:nowrap;
+}
+.stat-unit{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:var(--fs-micro);
+}
+
+.hud-progress{
+  display:flex;
+  align-items:center;
+  gap:var(--space-3);
+  padding:var(--space-2) var(--space-4);
+  border-top:var(--border-w) solid var(--line-soft);
+}
+.progress-track{
+  flex:1;
+  height:4px;
+  background:var(--bg);
+  border-radius:2px;
+  overflow:hidden;
+}
+.progress-fill{
+  display:block;
+  height:100%;
+  width:16.67%;
+  background:var(--line-2);
+}
+.progress-label{
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  white-space:nowrap;
+}
+
+/* Main briefing column */
+main.wrap{
+  max-width:480px;
+  margin:0 auto;
+  padding:var(--space-4) var(--space-4) var(--space-6);
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-5);
+}
+
+/* Sheet panel */
+.sheet{
+  background:var(--panel);
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-card);
+  overflow:hidden;
+}
+.sheet-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:var(--space-2) var(--space-4);
+  border-bottom:var(--border-w) solid var(--line-soft);
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+}
+
+/* 2. Pixel stage framed as top briefing photo */
+.stage-photo{
+  width:322px;
+  max-width:100%;
+  margin:var(--space-4) auto 0;
+  border:var(--border-w) solid var(--photo-edge);
+  background:var(--bg);
+}
+.stage-bar{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:var(--space-1) var(--space-2);
+  border-bottom:var(--border-w) solid var(--photo-rule);
+}
+.stage-live{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  font-size:var(--fs-micro);
+  color:var(--fg);
+  font-weight:600;
+}
+.stage-live-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--fg);
+  display:inline-block;
+}
+.stage-photo canvas{
+  display:block;
+  width:320px;
+  height:180px;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+
+/* 3. Decision card body */
+.sheet-body{
+  padding:var(--space-4);
+}
+.sheet-title{
+  margin:0 0 var(--space-2);
+  font-family:var(--font-display);
+  font-size:var(--fs-display);
+  font-weight:700;
+  line-height:1.25;
+  color:var(--fg);
+  letter-spacing:0;
+}
+.sheet-premise{
+  margin:0 0 var(--space-4);
+  font-size:var(--fs-body);
+  line-height:1.6;
+  color:var(--fg-muted);
+}
+
+.opts{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-2);
+}
+.opt{
+  position:relative;
+  width:100%;
+  min-height:60px;
+  padding:var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  background:var(--panel-2);
+  border:var(--border-w) solid var(--line);
+  border-radius:var(--radius-btn);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:var(--fs-body);
+  text-align:left;
+  cursor:pointer;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:var(--space-3);
+  transition:border-color .14s ease,background-color .14s ease;
+}
+.opt::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:4px;
+}
+.opt-safe::before{
+  background:var(--ok);
+}
+.opt-mid::before{
+  background:repeating-linear-gradient(180deg,var(--warn) 0 6px,transparent 6px 10px);
+}
+.opt-hi::before{
+  background:repeating-linear-gradient(-45deg,var(--risk-hi) 0 4px,color-mix(in srgb,var(--risk-hi) 25%,var(--panel-2)) 4px 8px);
+}
+.opt:hover{
+  border-color:var(--line-2);
+  background:color-mix(in srgb,var(--panel-2) 85%,var(--fg) 6%);
+}
+.opt.is-selected{
+  border-color:var(--accent);
+}
+.opt-main{
+  min-width:0;
+}
+.opt-title{
+  display:block;
+  font-family:var(--font-display);
+  font-size:var(--fs-body);
+  font-weight:700;
+  line-height:1.35;
+  color:var(--fg);
+}
+.opt-sub{
+  display:block;
+  margin-top:var(--space-1);
+  font-size:var(--fs-label);
+  line-height:1.4;
+  color:var(--fg-muted);
+}
+.opt-risk{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--space-1);
+  font-size:var(--fs-label);
+  font-weight:600;
+  white-space:nowrap;
+  text-align:right;
+}
+.opt-safe .opt-risk{color:var(--ok)}
+.opt-mid .opt-risk{color:var(--warn)}
+.opt-hi .opt-risk{color:var(--risk-hi)}
+
+/* 4. Chapter report card */
+.report-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:var(--space-3);
+  padding:var(--space-4) var(--space-4) var(--space-3);
+  border-bottom:var(--border-w) solid var(--line);
+}
+.report-kicker{
+  font-size:var(--fs-micro);
+  color:var(--fg-muted);
+  margin-bottom:var(--space-1);
+}
+.report-title{
+  margin:0;
+  font-family:var(--font-display);
+  font-size:var(--fs-display);
+  font-weight:700;
+  line-height:1.25;
+  color:var(--fg);
+}
+.report-summary{
+  margin:var(--space-1) 0 0;
+  font-size:var(--fs-label);
+  color:var(--fg-muted);
+}
+.report-summary .num{
+  color:var(--accent);
+  font-weight:700;
+}
+.report-grade{
+  flex:0 0 auto;
+  padding:var(--space-1) 0 var(--space-1) var(--space-3);
+  border-left:var(--border-w) solid var(--line);
+  text-align:right;
+}
+.report-grade-val{
+  display:block;
+  font-family:var(--font-num);
+  font-size:var(--fs-display);
+  font-weight:700;
+  line-height:1.1;
+  color:var(--fg);
+}
+
+.report-body{
+  padding:var(--space-2) var(--space-4) var(--space-4);
+}
+.report-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.report-table th,
+.report-table td{
+  padding:var(--space-2) 0;
+  border-bottom:var(--border-w) solid var(--line-soft);
+  font-size:var(--fs-label);
+  line-height:1.45;
+}
+.report-table th{
+  font-weight:400;
+  color:var(--fg-muted);
+  text-align:left;
+}
+.report-table td{
+  font-weight:600;
+  color:var(--fg);
+  text-align:right;
+}
+.report-table td .player-val{
+  color:var(--accent);
+  font-weight:700;
+}
+
+/* Non-interactive status metadata: explicitly borderless so never confused with buttons */
+.report-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--space-2);
+  margin-top:var(--space-3);
+}
+.meta-tag{
+  display:inline-block;
+  padding:var(--space-1) var(--space-2);
+  background:var(--bg-2);
+  border-radius:2px;
+  font-size:var(--fs-micro);
+  line-height:1.35;
+  color:var(--fg-muted);
+}
+
+.report-foot{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-top:var(--space-3);
+  padding-top:var(--space-3);
+  border-top:var(--border-w) solid var(--line);
+  font-size:var(--fs-label);
+}
+.report-foot-k{color:var(--fg-muted)}
+.report-foot-v{color:var(--fg);font-weight:600}
+.report-foot-v .num{color:var(--accent);font-weight:700}
+
+/* 5. Action buttons */
+.action-bar{
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-2);
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  padding:var(--space-3) var(--space-4);
+  border-radius:var(--radius-btn);
+  font-family:var(--font-display);
+  font-size:var(--fs-body);
+  font-weight:700;
+  text-decoration:none;
+  text-align:center;
+  cursor:pointer;
+  transition:background-color .14s ease,border-color .14s ease;
+}
+.btn-primary{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border:var(--border-w) solid var(--accent);
+}
+.btn-primary:hover{
+  background:color-mix(in srgb,var(--accent) 90%,var(--fg) 10%);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--fg);
+  border:var(--border-w) solid var(--line);
+  font-weight:600;
+}
+.btn-ghost:hover{
+  border-color:var(--line-2);
+  background:var(--panel);
+}
+
+button:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+@media (min-width:480px){
+  .action-bar{
+    flex-direction:row;
+  }
+  .btn-primary{flex:2}
+  .btn-ghost{flex:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud-inner">
+    <div class="hud-top">
+      <a class="hud-home" href="../index.html">← 主頁</a>
+      <div class="hud-brand"><span class="latin">CAREER NOTES</span></div>
+      <div class="hud-age"><span class="num">14</span> 歲</div>
+    </div>
+    <div class="hud-stats" aria-label="車手狀態">
+      <div class="stat-cell"><span class="stat-k">速度</span><span class="stat-v num">50</span></div>
+      <div class="stat-cell"><span class="stat-k">穩定</span><span class="stat-v num">48</span></div>
+      <div class="stat-cell"><span class="stat-k">攻擊</span><span class="stat-v num">51</span></div>
+      <div class="stat-cell"><span class="stat-k">續航</span><span class="stat-v num">50</span></div>
+      <div class="stat-cell"><span class="stat-k"><span class="latin">CASH</span></span><span class="stat-v num">13.5 <span class="stat-unit">萬</span></span></div>
+      <div class="stat-cell"><span class="stat-k"><span class="latin">FAME</span></span><span class="stat-v num">5</span></div>
+    </div>
+    <div class="hud-progress">
+      <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="6" aria-label="決策進度">
+        <i class="progress-fill"></i>
+      </div>
+      <div class="progress-label"><span class="num">1/6</span> 決策</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Block 2 & Block 3: Briefing Photo + Decision Card -->
+  <section class="sheet" aria-labelledby="decisionTitle">
+    <div class="sheet-meta">
+      <span><span class="num">14</span> 歲 · 阿俊 · 屋邨 · <span class="num">1 / 6</span></span>
+    </div>
+
+    <div class="stage-photo">
+      <div class="stage-bar">
+        <span class="stage-live"><i class="stage-live-dot" aria-hidden="true"></i><span class="latin">LIVE</span> · 車房</span>
+      </div>
+      <canvas id="stageCanvas" width="160" height="90" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="sheet-body">
+      <h1 class="sheet-title" id="decisionTitle">二手胎</h1>
+      <p class="sheet-premise">車房有六條二手胎，紋深淺唔一。一套新胎要兩萬蚊。</p>
+
+      <div class="opts" role="group" aria-label="決策選項">
+        <button type="button" class="opt opt-safe">
+          <span class="opt-main">
+            <span class="opt-title">買新胎</span>
+            <span class="opt-sub">現金 <span class="num">−1.6</span> 萬 · 車況 <span class="num">+8</span></span>
+          </span>
+          <span class="opt-risk"><span aria-hidden="true">●</span> 無風險</span>
+        </button>
+
+        <button type="button" class="opt opt-mid">
+          <span class="opt-main">
+            <span class="opt-title">揀四條最厚</span>
+            <span class="opt-sub">現金 <span class="num">−0.6</span> 萬 · 車況 <span class="num">+3</span></span>
+          </span>
+          <span class="opt-risk"><span aria-hidden="true">▲</span> 成功率 <span class="num">50%</span></span>
+        </button>
+
+        <button type="button" class="opt opt-hi">
+          <span class="opt-main">
+            <span class="opt-title">六條照用</span>
+            <span class="opt-sub">現金 <span class="num">−0</span> 元 · 車況 <span class="num">0</span></span>
+          </span>
+          <span class="opt-risk"><span aria-hidden="true">■</span> 成功率 <span class="num">42%</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 4: Chapter Report Card -->
+  <section class="sheet" aria-labelledby="reportTitle">
+    <div class="report-head">
+      <div>
+        <div class="report-kicker"><span class="num">20</span> 歲，第一章報告</div>
+        <h2 class="report-title" id="reportTitle">有人等你</h2>
+        <p class="report-summary">賽季評分 <span class="num">40</span></p>
+      </div>
+      <div class="report-grade" aria-label="評級 A">
+        <span class="report-grade-val">A</span>
+      </div>
+    </div>
+
+    <div class="report-body">
+      <table class="report-table">
+        <tbody>
+          <tr><th>角色</th><td>阿俊</td></tr>
+          <tr><th>七年得分</th><td><span class="num player-val">40</span></td></tr>
+          <tr><th>最強</th><td>速度 <span class="num player-val">79</span></td></tr>
+          <tr><th>最弱</th><td>導航 <span class="num player-val">34</span></td></tr>
+          <tr><th>路線</th><td><span class="num">F4</span></td></tr>
+          <tr><th>牌照</th><td>棍波</td></tr>
+          <tr><th>宿敵</th><td>未定</td></tr>
+          <tr><th>下一章</th><td>待續</td></tr>
+        </tbody>
+      </table>
+
+      <div class="report-tags" aria-label="狀態摘要">
+        <span class="meta-tag">未有席位</span>
+        <span class="meta-tag">轉換機會未用</span>
+        <span class="meta-tag">試駕邀請</span>
+        <span class="meta-tag">街頭名聲</span>
+      </div>
+
+      <div class="report-foot">
+        <span class="report-foot-k">本局里程</span>
+        <span class="report-foot-v"><span class="num">224</span> 公里</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block 5: Primary & Secondary Actions -->
+  <div class="action-bar">
+    <button type="button" class="btn btn-primary">繼續</button>
+    <a class="btn btn-ghost" href="../index.html">← 主頁</a>
+  </div>
+</main>
+
+<script src="../career-px.js"></script>
+<script>
+(function () {
+  var c = document.getElementById('stageCanvas');
+  if (window.PX && c) {
+    PX.still(c, 'garage', { veh: 'kart' });
+  }
+  var opts = document.querySelectorAll('.opt');
+  opts.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      opts.forEach(function (b) { b.classList.remove('is-selected'); });
+      btn.classList.add('is-selected');
+    });
+  });
+})();
+</script>
+</body>
+</html>

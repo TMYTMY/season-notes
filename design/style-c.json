@@ -1,0 +1,21 @@
+{
+  "key": "c",
+  "name": "車手手帳",
+  "name_en": "Paddock notebook",
+  "tagline": "少年車手七年筆記本，相片剪報配螢光標記",
+  "mood": "呼應 Career Notes，以暖色紙底與深墨字排成少年車手的七年賽道手記。深色像素場景化作貼在頁上的現場相片，風險與關鍵結果只用一枝褪色黃綠螢光筆劃出。",
+  "palette": {
+    "bg": "#f4f1e8",
+    "panel": "#faf8f2",
+    "fg": "#1a1a18",
+    "accent": "#d8e468",
+    "danger": "#6b2319",
+    "ok": "#2f4739"
+  },
+  "type": {
+    "display": "Georgia, \"Noto Serif TC\", \"Songti TC\", \"PMingLiU\", serif",
+    "body": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif",
+    "num": "ui-monospace, \"SFMono-Regular\", Menlo, Consolas, monospace"
+  },
+  "notes": "1. 全頁只用暖紙底（#f4f1e8）、深墨（#1a1a18）與單一褪色黃綠螢光筆（#d8e468），深色像素相片為唯一深色方塊。\n2. 風險與結果以明度差、形狀符號（●／▲／■）及斜紋區分，不依賴紅綠色相，全部文字對比 ≥7:1。\n3. 決策選項為虛線分隔筆記條目，報告卡為頁角摺痕存根；所有標籤不加按鈕外框，舞台嚴格整數倍（2×）放大。"
+}
